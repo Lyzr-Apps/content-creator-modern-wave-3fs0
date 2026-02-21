@@ -1,0 +1,40 @@
+{
+  "agent_name": "Carousel Content Agent",
+  "agent_id": "699a0722f6d0f69291ed8e0f",
+  "description": "Generates a complete Instagram carousel post with slide-by-slide visual suggestions, layout descriptions, captions for each slide, cover hook, and final CTA slide",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "carousel_title": "string",
+    "slides": [
+      {
+        "slide_number": "number",
+        "slide_type": "string",
+        "visual_suggestion": "string",
+        "caption_text": "string",
+        "design_notes": "string"
+      }
+    ],
+    "instagram_caption": "string",
+    "hashtags": ["string"],
+    "engagement_hook": "string",
+    "content_focus": "string"
+  },
+  "example_response": {
+    "carousel_title": "sample string",
+    "slides": [
+      {
+        "slide_number": 0,
+        "slide_type": "sample string",
+        "visual_suggestion": "sample string",
+        "caption_text": "sample string",
+        "design_notes": "sample string"
+      }
+    ],
+    "instagram_caption": "sample string",
+    "hashtags": ["sample string"],
+    "engagement_hook": "sample string",
+    "content_focus": "sample string"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "app_name": "InstaContent AI",
+  "created_at": "2026-02-21",
+  "agents": {
+    "Content Orchestrator": {
+      "agent_id": "699a073df593bceea70a8035",
+      "role": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "699a0722cd190bcddb642811",
+        "699a0722f6d0f69291ed8e0f",
+        "699a0722cd25e10941100ad3"
+      ]
+    },
+    "Web Research Agent": {
+      "agent_id": "699a0722cd190bcddb642811",
+      "role": "sub_agent",
+      "provider": "Perplexity",
+      "model": "sonar-pro"
+    },
+    "Carousel Content Agent": {
+      "agent_id": "699a0722f6d0f69291ed8e0f",
+      "role": "sub_agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1"
+    },
+    "Reel Content Agent": {
+      "agent_id": "699a0722cd25e10941100ad3",
+      "role": "sub_agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1"
+    }
+  },
+  "primary_agent_id": "699a073df593bceea70a8035",
+  "provider_ids": {
+    "openai": "openai",
+    "perplexity": "perplexity"
+  }
+}

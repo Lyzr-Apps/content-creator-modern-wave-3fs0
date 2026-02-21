@@ -1,0 +1,42 @@
+{
+  "agent_name": "Reel Content Agent",
+  "agent_id": "699a0722cd25e10941100ad3",
+  "description": "Generates a complete Instagram reel script with scene-by-scene shot descriptions, on-screen text overlays, voiceover script, caption, and engagement hooks",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "reel_title": "string",
+    "total_duration": "string",
+    "scenes": [
+      {
+        "scene_number": "number",
+        "duration": "string",
+        "shot_description": "string",
+        "text_overlay": "string",
+        "voiceover": "string"
+      }
+    ],
+    "instagram_caption": "string",
+    "hashtags": ["string"],
+    "engagement_hook": "string",
+    "content_focus": "string"
+  },
+  "example_response": {
+    "reel_title": "sample string",
+    "total_duration": "sample string",
+    "scenes": [
+      {
+        "scene_number": 0,
+        "duration": "sample string",
+        "shot_description": "sample string",
+        "text_overlay": "sample string",
+        "voiceover": "sample string"
+      }
+    ],
+    "instagram_caption": "sample string",
+    "hashtags": ["sample string"],
+    "engagement_hook": "sample string",
+    "content_focus": "sample string"
+  }
+}

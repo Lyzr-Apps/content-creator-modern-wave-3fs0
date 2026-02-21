@@ -1,0 +1,24 @@
+{
+  "agent_name": "Web Research Agent",
+  "agent_id": "699a0722cd190bcddb642811",
+  "description": "Searches the web for trending topics, viral content, expert opinions, latest news, and audience pain points related to the given topic",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "trending_angles": ["string"],
+    "expert_insights": ["string"],
+    "audience_pain_points": ["string"],
+    "viral_examples": ["string"],
+    "key_statistics": ["string"],
+    "content_recommendations": "string"
+  },
+  "example_response": {
+    "trending_angles": ["sample string"],
+    "expert_insights": ["sample string"],
+    "audience_pain_points": ["sample string"],
+    "viral_examples": ["sample string"],
+    "key_statistics": ["sample string"],
+    "content_recommendations": "sample string"
+  }
+}

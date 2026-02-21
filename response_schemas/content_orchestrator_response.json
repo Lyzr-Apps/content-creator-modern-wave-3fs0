@@ -1,0 +1,96 @@
+{
+  "agent_name": "Content Orchestrator",
+  "agent_id": "699a073df593bceea70a8035",
+  "description": "Coordinates the research and content generation workflow \u2014 routes topic to research agent, distributes findings to content agents, and aggregates final carousel + reel outputs",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "topic": "string",
+    "content_focus": "string",
+    "research_summary": "string",
+    "carousel": {
+      "carousel_title": "string",
+      "slides": [
+        {
+          "slide_number": "number",
+          "slide_type": "string",
+          "visual_suggestion": "string",
+          "caption_text": "string",
+          "design_notes": "string"
+        }
+      ],
+      "instagram_caption": "string",
+      "hashtags": [
+        "string"
+      ],
+      "engagement_hook": "string"
+    },
+    "reel": {
+      "reel_title": "string",
+      "total_duration": "string",
+      "scenes": [
+        {
+          "scene_number": "number",
+          "duration": "string",
+          "shot_description": "string",
+          "text_overlay": "string",
+          "voiceover": "string"
+        }
+      ],
+      "instagram_caption": "string",
+      "hashtags": [
+        "string"
+      ],
+      "engagement_hook": "string"
+    }
+  },
+  "example_response": {
+    "topic": "sample string",
+    "content_focus": "sample string",
+    "research_summary": "sample string",
+    "carousel": {
+      "carousel_title": "sample string",
+      "slides": [
+        {
+          "slide_number": 0,
+          "slide_type": "sample string",
+          "visual_suggestion": "sample string",
+          "caption_text": "sample string",
+          "design_notes": "sample string"
+        }
+      ],
+      "instagram_caption": "sample string",
+      "hashtags": [
+        "sample string"
+      ],
+      "engagement_hook": "sample string"
+    },
+    "reel": {
+      "reel_title": "sample string",
+      "total_duration": "sample string",
+      "scenes": [
+        {
+          "scene_number": 0,
+          "duration": "sample string",
+          "shot_description": "sample string",
+          "text_overlay": "sample string",
+          "voiceover": "sample string"
+        }
+      ],
+      "instagram_caption": "sample string",
+      "hashtags": [
+        "sample string"
+      ],
+      "engagement_hook": "sample string"
+    }
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/image.png"
+      }
+    ]
+  }
+}

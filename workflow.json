@@ -1,0 +1,137 @@
+{
+  "workflow": {
+    "name": "InstaContent AI",
+    "description": "Coordinates web research and content generation to produce complete Instagram carousel posts and reel scripts from a single topic input",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Topic Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Content Orchestrator",
+        "nodeCategory": "agent",
+        "agent_id": "699a073df593bceea70a8035",
+        "agent_name": "Content Orchestrator",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1,
+        "is_manager": true,
+        "managed_agents": [
+          "699a0722cd190bcddb642811",
+          "699a0722f6d0f69291ed8e0f",
+          "699a0722cd25e10941100ad3"
+        ]
+      },
+      {
+        "id": "research_agent",
+        "type": "Agent",
+        "label": "Web Research Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699a0722cd190bcddb642811",
+        "agent_name": "Web Research Agent",
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "temperature": 0.2,
+        "top_p": 1,
+        "is_sub_agent": true
+      },
+      {
+        "id": "carousel_agent",
+        "type": "Agent",
+        "label": "Carousel Content Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699a0722f6d0f69291ed8e0f",
+        "agent_name": "Carousel Content Agent",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "is_sub_agent": true
+      },
+      {
+        "id": "reel_agent",
+        "type": "Agent",
+        "label": "Reel Content Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699a0722cd25e10941100ad3",
+        "agent_name": "Reel Content Agent",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "is_sub_agent": true
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Generated Content",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {"source": "input_node", "target": "manager_agent"},
+      {"source": "manager_agent", "target": "research_agent"},
+      {"source": "manager_agent", "target": "carousel_agent"},
+      {"source": "manager_agent", "target": "reel_agent"},
+      {"source": "research_agent", "target": "output_node"},
+      {"source": "carousel_agent", "target": "output_node"},
+      {"source": "reel_agent", "target": "output_node"}
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "699a0722cd190bcddb642811",
+      "name": "Web Research Agent",
+      "role": "sub_agent",
+      "description": "Searches the web for trending topics, viral content, expert opinions, latest news, and audience pain points related to the given topic",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "response_schema_file": "response_schemas/web_research_agent_response.json"
+    },
+    {
+      "agent_id": "699a0722f6d0f69291ed8e0f",
+      "name": "Carousel Content Agent",
+      "role": "sub_agent",
+      "description": "Generates a complete Instagram carousel post with slide-by-slide visual suggestions, layout descriptions, captions, cover hook, and CTA slide",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "response_schema_file": "response_schemas/carousel_content_agent_response.json"
+    },
+    {
+      "agent_id": "699a0722cd25e10941100ad3",
+      "name": "Reel Content Agent",
+      "role": "sub_agent",
+      "description": "Generates a complete Instagram reel script with scene-by-scene shot descriptions, text overlays, voiceover script, caption, and engagement hooks",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "response_schema_file": "response_schemas/reel_content_agent_response.json"
+    },
+    {
+      "agent_id": "699a073df593bceea70a8035",
+      "name": "Content Orchestrator",
+      "role": "manager",
+      "description": "Coordinates the research and content generation workflow — routes topic to research agent, distributes findings to content agents, and aggregates final carousel + reel outputs",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "699a0722cd190bcddb642811",
+        "699a0722f6d0f69291ed8e0f",
+        "699a0722cd25e10941100ad3"
+      ],
+      "response_schema_file": "response_schemas/content_orchestrator_response.json"
+    }
+  ]
+}
